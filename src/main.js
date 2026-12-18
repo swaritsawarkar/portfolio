@@ -24,6 +24,7 @@ let stagePalette = entryPalette;
 const entryHash = location.hash;
 if (entryHash) history.replaceState(history.state, '', location.pathname + location.search);
 const openLinkedProject = mountPortfolio(portfolio);
+const linkedChapter = ['#fpv', '#achievements'].includes(entryHash) && portfolio.querySelector(entryHash);
 mountPortfolioAnalytics(portfolio);
 mountPortfolioVelocity(portfolio, reducedMotion);
 const build = createBuildSequence(portfolio, reducedMotion);
@@ -82,7 +83,10 @@ function setRevealed(value) {
   if (value && !buildStarted) {
     buildStarted = true;
     trackActivity('experience', 'entered');
-    if (!openLinkedProject(entryHash)) void build.start();
+    if (linkedChapter) {
+      history.replaceState(history.state, '', entryHash);
+      linkedChapter.scrollIntoView({ behavior: 'instant' });
+    } else if (!openLinkedProject(entryHash)) void build.start();
   } else if (!value) build.stop();
 }
 
@@ -362,6 +366,18 @@ document.addEventListener('visibilitychange', () => {
 reducedMotion.addEventListener('change', () => {
   if (!revealed) location.reload();
 });
+// Shared results and equipment links should land on the requested chapter.
 setRevealed(false);
+if (linkedChapter) {
+  progress = targetProgress = 1;
+  covered = true;
+  document.body.classList.add('is-covered');
+  completeCover();
+  document.fonts.ready.then(() => {
+    if (location.hash === entryHash && Math.abs(linkedChapter.getBoundingClientRect().top) < 120) {
+      linkedChapter.scrollIntoView({ behavior: 'instant' });
+    }
+  });
+}
 syncScroll();
 start().catch((error) => console.error('Could not load the logo artwork.', error));

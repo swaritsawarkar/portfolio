@@ -1,9 +1,11 @@
 import { projects } from './data/projects';
 import { genZCoverItem, davinciPanels, davinciPosterSeries, davinciTeamSeries } from './data/creative';
 import { mountPhotoCarousel } from './photo-carousel.js';
+import { season, mountSeason, flightDeck } from './racing.js';
 import { mountSigningWall, signingWall } from './signing-wall.js';
 import { track } from './portfolio-analytics.js';
 import './portfolio.css';
+import './racing.css';
 
 const base = import.meta.env.BASE_URL;
 const photo = (name) => base + 'photos/' + name;
@@ -18,7 +20,8 @@ function frame(src, alt) {
 }
 
 function chapter(id, title, description, content) {
-  return '<section class="chapter" id="' + id + '" data-scene aria-labelledby="' + id + '-title">' +
+  const scene = id === 'fpv' ? 'data-build-only' : 'data-scene';
+  return '<section class="chapter" id="' + id + '" ' + scene + ' aria-labelledby="' + id + '-title">' +
     '<header class="chapter-head">' +
     '<h2 id="' + id + '-title" data-part="type">' + title +
     '</h2>' + (description ? '<p data-part="copy">' + description + '</p>' : '') + '</header>' + content + '</section>';
@@ -48,9 +51,12 @@ const timeline = [
   ['2023', ['Entered boarding school', 'NUS + NTU Data Science Workshop', 'SGFI football · state level']],
   ['2024', ['Indian Debating League · national qualifier', 'Harvard Sustainability Summit at FLAME University']],
   ['2025', ['Robo Race Nationals · second place', 'SBI Life Spell Bee · national top 20', 'Technoxian']],
-  ['2026', [mu20Win, 'One Million Founders · Five-day program covering ideas, prototypes, and pitching.',
-    'Team Captain, DaVinci 027', 'Shoolini Summer Lab Program',
-    'WSRO Nationals Junior Drone · top eight', 'Blix · top ten', 'Round Square Zoom Postcard',
+  ['2026', ['National Robotics League · national champions, captain of DaVinci 027',
+    'TechnoXian Nationals · Line Follower, qualified for internationals', mu20Win,
+    'WSRO Nationals · Junior Drone, top eight and qualified for internationals',
+    'Bal Vigyan · Award for Overall Excellence in Computer Science',
+    'One Million Founders · Five-day program covering ideas, prototypes, and pitching.',
+    'Shoolini Summer Lab Program', 'Blix · top ten', 'Round Square Zoom Postcard',
     'AI Ignite Bootcamp', 'The Innovation Story AI + Robotics Bootcamp', 'IIT Madras eight-week course']],
 ];
 const skills = [
@@ -187,11 +193,12 @@ export function mountPortfolio(root) {
     '<div class="about-copy"><p data-part="copy">I\'m Swarit Sawarkar, a 15-year-old developer, maker, and creative. ' +
     'My interests span AI, coding, software development, robotics, FPV drones, video editing, and digital design. ' +
     'I love experimenting with technology, learning things on my own, and turning random ideas into actual projects.</p>' +
-    '<p data-part="copy">I\'ve built software like LOCK IN, helped create the hackathon-winning STRIKEOUT, and competed nationally in robotics. ' +
+    '<p data-part="copy">I captained DaVinci 027 when we won the National Robotics League. I also built LOCK IN and helped my team win the MU20 Hackathon with STRIKEOUT. ' +
     'Outside of engineering, I\'m into FPV flying, filmmaking, content creation, and writing about how the internet shapes our generation.</p>' +
     '<p data-part="copy">I don\'t really stick to one field. I enjoy the process of figuring things out, building something from scratch, ' +
     'and seeing how far I can take it.</p></div></div>';
-  const achievements = '<div class="wins-carousel" role="region" aria-label="Achievements photos"><div class="wins-stage">' +
+  const achievements = season + '<h3 class="archive-heading" data-part="type">More from the archive</h3>' +
+    '<div class="wins-carousel" role="region" aria-label="Achievements photos"><div class="wins-stage">' +
     '<div class="wins-rail" id="wins-photos" tabindex="0" aria-label="Achievement photos">' + wins.map(winPhoto).join('') + '</div>' +
     '<div class="wins-controls" data-part="link"><span class="wins-count" aria-live="off">01 / 06</span><div>' +
     '<button type="button" data-photo-step="-1" aria-label="Previous photo" aria-controls="wins-photos" aria-disabled="true">←</button>' +
@@ -217,25 +224,29 @@ export function mountPortfolio(root) {
   root.innerHTML = '<main class="portfolio-shell">' +
     '<section class="hero-scene" id="home" data-scene aria-labelledby="portfolio-name">' +
     '<nav class="portfolio-nav" aria-label="Portfolio"><a class="wordmark" href="#home" data-part="link">Swarit Sawarkar</a>' +
-    '<div><a href="#work" data-part="link">Work</a><a href="#creative" data-part="link">Creative</a>' +
-    '<a href="/journal" data-part="link">Journal</a><a href="#about" data-part="link">About</a><a href="#contact" data-part="link">Contact</a></div></nav>' +
+    '<div><a href="#work" data-part="link">Work</a>' +
+    '<a href="#achievements" data-part="link">Results</a><a href="#fpv" data-part="link">FPV</a>' +
+    '<a href="#creative" data-part="link">Creative</a><a href="/journal" data-part="link">Journal</a>' +
+    '<a href="#about" data-part="link">About</a><a href="#contact" data-part="link">Contact</a></div></nav>' +
     '<div class="hero-grid"><div class="hero-type"><h1 id="portfolio-name" tabindex="-1" data-part="type"><span>Swarit</span><span>Sawarkar</span></h1>' +
-    '<p class="hero-deck" data-part="copy">Robotics, software, and visual systems.</p>' +
+    '<p class="hero-deck" data-part="copy">Robotics, software, design and FPV racing.</p>' +
     '<a class="hero-link" href="#work" data-part="link">Explore work <span aria-hidden="true">↘</span></a></div>' +
     '<figure class="portrait"><picture><source media="(max-width: 720px)" srcset="' + photo('swarit-mobile.webp') + '">' +
     '<img src="' + photo('swarit.png') + '" alt="Portrait of Swarit Sawarkar" width="1254" height="1254" fetchpriority="high" decoding="async"></picture></figure></div></section>' +
     chapter('work', 'Work.', 'Software, experiments, and prototypes.', work) +
+    chapter('achievements', 'Field notes.', 'My 2026 season in robotics, drone racing and computer science.', achievements) +
+    chapter('fpv', 'FPV racing.', 'I fly a 75 mm whoop indoors and practice racing lines in Uncrashed.', flightDeck) +
     chapter('creative', 'Creative.', 'Cover design and visual systems for DaVinci 027.', creative) +
     chapter('journal', 'Journal.', 'Notes on design, tools, and things I’m building.',
       '<a class="text-link" href="/journal" data-part="link">Read the journal ↗</a>') +
     chapter('about', 'About.', '<strong>Developer · FPV Enthusiast · Creator</strong>', about) +
-    chapter('achievements', 'Field notes.', 'Photos from competitions and events.', achievements) +
     chapter('timeline', 'Along the way.', 'School, competitions, and projects since 2023.', history) +
     chapter('skills', 'Skills.', '', stack) +
     chapter('signatures', 'Sign the wall.', 'Draw anywhere there’s room and leave your name under your mark.', signingWall) +
     chapter('contact', 'Contact.', 'Get in touch.', contact) + '</main>';
 
   mountPhotoCarousel(root.querySelector('.wins-carousel'));
+  mountSeason(root);
   mountSigningWall(root.querySelector('#signatures'));
   root.addEventListener('click', (event) => {
     const skill = event.target.closest('.skill-tile');

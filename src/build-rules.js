@@ -20,7 +20,7 @@ export function prepareRules(portfolio) {
     if (vertical) target.classList.add('build-year-waiting');
     return {
       target, edge, color, vertical, top, length: vertical ? box.height : box.width,
-      scene: target.closest('[data-scene]'),
+      scene: target.closest('[data-scene], [data-build-only]'),
       revealDot() { if (vertical) target.classList.remove('build-year-waiting'); },
       restore() {
         target.style[property] = original;

@@ -16,7 +16,7 @@ export const projects: Project[] = [
     n: "11",
     name: "STRIKEOUT OS",
     status: "MU20 HACKATHON WINNER",
-    summary: "A retro desktop workspace for incident cases, evidence, complaint drafts, and exposure checks.",
+    summary: "Our ₹35,000 winning project at MU20 2026. A retro desktop for organizing evidence, checking exposure and drafting complaints.",
     desc: "Built with my team for the 2026 MU20 Hackathon. STRIKEOUT brings incident cases, evidence, and complaint drafting into a Windows 98-style desktop, alongside Pop and a separate Check Exposure app.",
     stack: ["React", "TypeScript", "Express"],
     featured: true,

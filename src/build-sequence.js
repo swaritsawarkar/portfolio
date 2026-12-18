@@ -252,7 +252,7 @@ function groupByView(scene, pieces) {
 
 const sceneTimes = {
   home: 5600, work: 8600, creative: 4200, journal: 6200, about: 5500,
-  achievements: 6800, timeline: 5400, skills: 5600, signatures: 1850, contact: 3600,
+  achievements: 8200, fpv: 3600, timeline: 5400, skills: 5600, signatures: 1850, contact: 3600,
 };
 
 function planJobs(pieces, actors, opening) {
@@ -630,7 +630,7 @@ export function createBuildSequence(portfolio, preference) {
     const typing = createTyping();
     const rail = portfolio.querySelector('.wins-rail');
     document.documentElement.classList.add('is-building');
-    const scenes = [...portfolio.querySelectorAll('[data-scene]')]
+    const scenes = [...portfolio.querySelectorAll('[data-scene], [data-build-only]')]
       .map((scene, index) => ({ scene, pieces: prepare(scene, typing, index) }));
     const rules = prepareRules(portfolio);
     state = { pieces: scenes.flatMap(({pieces}) => pieces), layer, controls, cleanup, typing, rail, rules };
