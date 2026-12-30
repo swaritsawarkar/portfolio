@@ -3,10 +3,10 @@ import { airframe } from './airframe.js';
 const events = [
   {
     title: 'National Robotics League',
-    result: 'National champions',
-    note: 'I captained DaVinci 027 in Mumbai. We teamed up with 001 and 103 in the final and put 145 points on the board.',
+    result: 'National champions · Team captain',
+    note: 'I captained DaVinci 027 in Mumbai. In the Hyperdrive final, we joined forces with teams 001 and 103 to score 145 points and win the national title.',
     photos: [
-      ['nrl-team', 'The teams together on the field after the Hyperdrive final'],
+      ['nrl-team', 'DaVinci 027 and the other teams on the field after the Hyperdrive final'],
       ['nrl-field', 'Two robots lined up on the competition field'],
       ['nrl-flag', 'The DaVinci flag in front of the National Robotics League stage'],
     ],
@@ -28,15 +28,15 @@ const events = [
   },
   {
     title: 'MU20 Hackathon',
-    result: 'Winners · ₹35,000',
-    note: 'We built STRIKEOUT, a Windows 98-style desktop that helps people collect evidence and draft a cybercrime complaint.',
+    result: '1st place · ₹35,000 team prize',
+    note: 'Our team won the Hackathon Challenge at the MU20 Opportunity Summit with STRIKEOUT. We built a Windows 98-style desktop that helps people collect evidence and draft a cybercrime complaint.',
     photos: [['mu20-team', 'Our team with the trophies and ₹35,000 cheque at the MU20 Opportunity Summit']],
   },
   {
-    title: 'Bal Vigyan',
-    result: 'Award for Overall Excellence',
-    note: 'Our Computer Science entry at the Indore Sahodaya Schools Complex science exhibition.',
-    photos: [['bal-vigyan', 'Bal Vigyan Computer Science award and certificates']],
+    title: 'Senior Bal Vigyan',
+    result: 'Overall excellence · Computer Science',
+    note: 'We received the Award for Overall Excellence in Computer Science at the Indore Sahodaya interschool competition, Cluster II.',
+    photos: [['bal-vigyan', 'Our Senior Bal Vigyan award and two certificates from the 2026–27 competition']],
   },
 ];
 
@@ -61,16 +61,16 @@ export const season = `
   <dialog class="event-viewer" aria-labelledby="shot-caption">
     <form method="dialog"><button aria-label="Close photo" autofocus>Close ×</button></form>
     <img alt="">
-    <div><button type="button" aria-label="Previous event photo">←</button>
-      <p id="shot-caption" aria-live="polite"></p>
+    <div class="shot-nav"><button type="button" aria-label="Previous event photo">←</button>
+      <p id="shot-caption" aria-live="polite"><span></span><span></span></p>
       <button type="button" aria-label="Next event photo">→</button></div>
   </dialog>`;
 
 export function mountSeason(root) {
   const viewer = root.querySelector('.event-viewer');
   const image = viewer.querySelector('img');
-  const caption = viewer.querySelector('p');
-  const [back, next] = viewer.querySelectorAll('div button');
+  const [position, caption] = viewer.querySelectorAll('#shot-caption span');
+  const [back, next] = viewer.querySelectorAll('.shot-nav button');
   const shots = [...root.querySelectorAll('[data-shot]')];
   let current = 0;
   function show(index) {
@@ -78,7 +78,8 @@ export function mountSeason(root) {
     const shot = shots[current];
     image.src = url(shot.dataset.shot);
     image.alt = shot.querySelector('img').alt;
-    caption.textContent = (current + 1) + ' / ' + shots.length + ' · ' + shot.closest('article').querySelector('h3').textContent;
+    position.textContent = (current + 1) + ' / ' + shots.length + ' · ' + shot.closest('article').querySelector('h3').textContent;
+    caption.textContent = image.alt;
   }
   shots.forEach((shot, index) => shot.addEventListener('click', () => {
     show(index);
@@ -138,12 +139,15 @@ export const flightDeck = `
       <figcaption class="plate-meta"><span>75 mm</span><span>1S</span><span>5.8 GHz analog</span></figcaption>
     </figure>
     <div class="flight-kit">
-      <p class="flight-story" data-part="copy">Through the goggles, a doorway becomes a race gate. I’m working on holding a steady height through turns. For my Air75 II rebuild, I’m trying a 16:9 camera and a second set of motors for indoor flying.</p>
+      <p class="flight-story" data-part="copy">Through my goggles, a doorway becomes a race gate. I’m working on keeping the Air75 II at the same height as I bank through a turn.</p>
+      <div class="flight-links" data-part="copy">
+        <p><strong>Control · 2.4 GHz</strong> My RadioMaster Pocket sends stick inputs to the ExpressLRS receiver. The flight controller uses the gyro to track the turn and tells four electronic speed controllers to adjust the motors.</p>
+        <p><strong>Video · 5.8 GHz</strong> The camera feeds an analog transmitter. My EV800D goggles pick up that signal, so I see the next gate from the drone’s point of view.</p>
+      </div>
       ${kit.map(([title, parts], i) => `
         <details ${i === 0 ? 'open' : ''}>
           <summary data-part="copy"><span class="part-number">0${i + 1}</span>${title}</summary>
           <dl>${parts.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
         </details>`).join('')}
-      <p class="footage" data-part="copy">Flight footage coming soon.</p>
     </div>
   </div>`;

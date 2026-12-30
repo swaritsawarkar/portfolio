@@ -54,7 +54,7 @@ const timeline = [
   ['2026', ['National Robotics League · national champions, captain of DaVinci 027',
     'TechnoXian Nationals · Line Follower, qualified for internationals', mu20Win,
     'WSRO Nationals · Junior Drone, top eight and qualified for internationals',
-    'Bal Vigyan · Award for Overall Excellence in Computer Science',
+    'Senior Bal Vigyan · Award for Overall Excellence in Computer Science',
     'One Million Founders · Five-day program covering ideas, prototypes, and pitching.',
     'Shoolini Summer Lab Program', 'Blix · top ten', 'Round Square Zoom Postcard',
     'AI Ignite Bootcamp', 'The Innovation Story AI + Robotics Bootcamp', 'IIT Madras eight-week course']],
@@ -234,7 +234,7 @@ export function mountPortfolio(root) {
     '<figure class="portrait"><picture><source media="(max-width: 720px)" srcset="' + photo('swarit-mobile.webp') + '">' +
     '<img src="' + photo('swarit.png') + '" alt="Portrait of Swarit Sawarkar" width="1254" height="1254" fetchpriority="high" decoding="async"></picture></figure></div></section>' +
     chapter('work', 'Work.', 'Software, experiments, and prototypes.', work) +
-    chapter('achievements', 'Field notes.', 'My 2026 season in robotics, drone racing and computer science.', achievements) +
+    chapter('achievements', 'Competition results.', 'My 2026 season in robotics, drone racing and computer science.', achievements) +
     chapter('fpv', 'FPV racing.', 'I fly a 75 mm whoop indoors and practice racing lines in Uncrashed.', flightDeck) +
     chapter('creative', 'Creative.', 'Cover design and visual systems for DaVinci 027.', creative) +
     chapter('journal', 'Journal.', 'Notes on design, tools, and things I’m building.',
